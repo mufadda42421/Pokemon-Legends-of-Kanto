@@ -450,4 +450,13 @@
 #define SPECIES_UNOWN_EMARK (NUM_SPECIES + 26)
 #define SPECIES_UNOWN_QMARK (NUM_SPECIES + 27)
 
+// Pokemon Legends of Kanto starter species.
+// These reuse the national dex slots originally used by the Treecko and Torchic lines.
+#define SPECIES_CHIMCHAR SPECIES_TREECKO
+#define SPECIES_MONFERNO SPECIES_GROVYLE
+#define SPECIES_INFERNAPE SPECIES_SCEPTILE
+#define SPECIES_SOBBLE SPECIES_TORCHIC
+#define SPECIES_DRIZZLE SPECIES_COMBUSKEN
+#define SPECIES_INTELEON SPECIES_BLAZIKEN
+
 #endif  // GUARD_CONSTANTS_SPECIES_H

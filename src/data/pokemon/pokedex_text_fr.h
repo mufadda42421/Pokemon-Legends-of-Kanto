@@ -1775,44 +1775,44 @@ const u8 gCelebiPokedexText[] = _(
 const u8 gCelebiPokedexTextUnused[] = _("");
 
 const u8 gTreeckoPokedexText[] = _(
-    "It quickly scales even vertical walls.\n"
-    "It senses humidity with its tail to predict\n"
-    "the next day's weather.");
+    "It is very agile and climbs trees\n"
+    "with ease. Its rear flame burns\n"
+    "brightly when it is happy.");
 
 const u8 gTreeckoPokedexTextUnused[] = _("");
 
 const u8 gGrovylePokedexText[] = _(
-    "Its strongly developed thigh muscles\n"
-    "give it astounding agility and jumping\n"
-    "performance.");
+    "It uses its long tail to hang from\n"
+    "trees and strikes with fierce\n"
+    "fire-powered kicks.");
 
 const u8 gGrovylePokedexTextUnused[] = _("");
 
 const u8 gSceptilePokedexText[] = _(
-    "The leaves on its forelegs are as sharp\n"
-    "as swords. It agilely leaps about the\n"
-    "branches of trees to strike.");
+    "Its fiery crown blazes when it is\n"
+    "fired up. It fights with speed and\n"
+    "disciplined martial arts.");
 
 const u8 gSceptilePokedexTextUnused[] = _("");
 
 const u8 gTorchicPokedexText[] = _(
-    "It has a flame sac inside its belly that\n"
-    "perpetually burns. It feels warm if it is\n"
-    "hugged.");
+    "It camouflages itself in water.\n"
+    "When it feels shy, its eyes fill\n"
+    "with tears and it turns invisible.");
 
 const u8 gTorchicPokedexTextUnused[] = _("");
 
 const u8 gCombuskenPokedexText[] = _(
-    "It boosts its concentration by emitting\n"
-    "harsh cries. Its kicks have outstanding\n"
-    "destructive power.");
+    "It lives near clean water. It\n"
+    "attacks by shooting water from its\n"
+    "fingers with surprising force.");
 
 const u8 gCombuskenPokedexTextUnused[] = _("");
 
 const u8 gBlazikenPokedexText[] = _(
-    "When facing a tough foe, it looses flames\n"
-    "from its wrists. Its powerful legs let it\n"
-    "jump clear over buildings.");
+    "It has a sharp eye and can hit a\n"
+    "tiny target from far away. It uses\n"
+    "its tail as a blade in battle.");
 
 const u8 gBlazikenPokedexTextUnused[] = _("");
 

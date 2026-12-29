@@ -3278,9 +3278,9 @@ const struct PokedexEntry gPokedexEntries[] =
 
     [NATIONAL_DEX_TREECKO] =
     {
-        .categoryName = _("WOOD GECKO"),
+        .categoryName = _("CHIMP"),
         .height = 5,
-        .weight = 50,
+        .weight = 62,
         .description = gTreeckoPokedexText,
         .unusedDescription = gTreeckoPokedexTextUnused,
         .pokemonScale = 541,
@@ -3291,9 +3291,9 @@ const struct PokedexEntry gPokedexEntries[] =
 
     [NATIONAL_DEX_GROVYLE] =
     {
-        .categoryName = _("WOOD GECKO"),
+        .categoryName = _("PLAYFUL"),
         .height = 9,
-        .weight = 216,
+        .weight = 220,
         .description = gGrovylePokedexText,
         .unusedDescription = gGrovylePokedexTextUnused,
         .pokemonScale = 360,
@@ -3304,9 +3304,9 @@ const struct PokedexEntry gPokedexEntries[] =
 
     [NATIONAL_DEX_SCEPTILE] =
     {
-        .categoryName = _("FOREST"),
-        .height = 17,
-        .weight = 522,
+        .categoryName = _("FLAME"),
+        .height = 12,
+        .weight = 550,
         .description = gSceptilePokedexText,
         .unusedDescription = gSceptilePokedexTextUnused,
         .pokemonScale = 282,
@@ -3317,9 +3317,9 @@ const struct PokedexEntry gPokedexEntries[] =
 
     [NATIONAL_DEX_TORCHIC] =
     {
-        .categoryName = _("CHICK"),
-        .height = 4,
-        .weight = 25,
+        .categoryName = _("WATER"),
+        .height = 3,
+        .weight = 40,
         .description = gTorchicPokedexText,
         .unusedDescription = gTorchicPokedexTextUnused,
         .pokemonScale = 566,
@@ -3330,9 +3330,9 @@ const struct PokedexEntry gPokedexEntries[] =
 
     [NATIONAL_DEX_COMBUSKEN] =
     {
-        .categoryName = _("YOUNG FOWL"),
-        .height = 9,
-        .weight = 195,
+        .categoryName = _("LIZARD"),
+        .height = 7,
+        .weight = 115,
         .description = gCombuskenPokedexText,
         .unusedDescription = gCombuskenPokedexTextUnused,
         .pokemonScale = 343,
@@ -3343,9 +3343,9 @@ const struct PokedexEntry gPokedexEntries[] =
 
     [NATIONAL_DEX_BLAZIKEN] =
     {
-        .categoryName = _("BLAZE"),
+        .categoryName = _("SNIPER"),
         .height = 19,
-        .weight = 520,
+        .weight = 452,
         .description = gBlazikenPokedexText,
         .unusedDescription = gBlazikenPokedexTextUnused,
         .pokemonScale = 275,
