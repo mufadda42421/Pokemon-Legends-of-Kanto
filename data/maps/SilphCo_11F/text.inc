@@ -46,6 +46,8 @@ SilphCo_11F_Text_GiovanniIntro::
     .string "So we meet again!\p"
     .string "The PRESIDENT and I are discussing\n"
     .string "a vital business proposition.\p"
+    .string "With SILPH technology, even the\n"
+    .string "legends of KANTO will obey us!\p"
     .string "Keep your nose out of grown-up\n"
     .string "matters…\p"
     .string "Or, experience a world of pain!$"
@@ -60,6 +62,8 @@ SilphCo_11F_Text_GiovanniPostBattle::
     .string "But, TEAM ROCKET will never fall!\p"
     .string "{PLAYER}! Never forget that all\n"
     .string "POKéMON exist for TEAM ROCKET!\p"
+    .string "Even the legends of KANTO will\n"
+    .string "one day bow to us!\p"
     .string "I must go, but I shall return!$"
 
 SilphCo_11F_Text_Grunt2Intro::

@@ -8,7 +8,9 @@ RocketHideout_B1F_Text_Grunt1Defeat::
 
 RocketHideout_B1F_Text_Grunt1PostBattle::
     .string "Blast it… You're dissing TEAM\n"
-    .string "ROCKET, aren't you?$"
+    .string "ROCKET, aren't you?\p"
+    .string "TEAM ROCKET will use KANTO's\n"
+    .string "legends to rule the world!$"
 
 RocketHideout_B1F_Text_Grunt2Intro::
     .string "You broke into TEAM ROCKET's\n"
@@ -19,7 +21,9 @@ RocketHideout_B1F_Text_Grunt2Defeat::
 
 RocketHideout_B1F_Text_Grunt2PostBattle::
     .string "You're not going to get away with\n"
-    .string "this, brat!$"
+    .string "this, brat!\p"
+    .string "Boss GIOVANNI knows the secret of\n"
+    .string "the KANTO legends!$"
 
 RocketHideout_B1F_Text_Grunt3Intro::
     .string "Intruder alert!$"

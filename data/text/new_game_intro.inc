@@ -190,6 +190,8 @@ gOakSpeech_Text_WelcomeToTheWorld::
     .string "Hello, there!\n"
     .string "Glad to meet you!\p"
     .string "Welcome to the world of POKéMON!\p"
+    .string "This land of KANTO is full of\n"
+    .string "stories and ancient legends.\p"
     .string "My name is OAK.\p"
     .string "People affectionately refer to me\n"
     .string "as the POKéMON PROFESSOR.\p$"
@@ -237,7 +239,7 @@ gOakSpeech_Text_RememberRivalsName::
 
 gOakSpeech_Text_LetsGo::
     .string "{PLAYER}!\p"
-    .string "Your very own POKéMON legend is\n"
-    .string "about to unfold!\p"
+    .string "Your very own legend in KANTO\n"
+    .string "is about to unfold!\p"
     .string "A world of dreams and adventures\n"
     .string "with POKéMON awaits! Let's go!$"

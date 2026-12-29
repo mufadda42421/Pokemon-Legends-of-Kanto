@@ -6,6 +6,8 @@ Route22_Text_EarlyRivalIntro::
 	.string "BADGES, do you?\p"
 	.string "The guard won't let you through\n"
 	.string "without them.\p"
+	.string "They say the LEAGUE was built\n"
+	.string "on the legends of old KANTO.\p"
 	.string "By the way, did your POKéMON get\n"
 	.string "any stronger?$"
 
@@ -19,7 +21,9 @@ Route22_Text_EarlyRivalPostBattle::
 	.string "I have to figure out how to get\n"
 	.string "past them.\p"
 	.string "You should quit dawdling and get a\n"
-	.string "move on!$"
+	.string "move on!\p"
+	.string "I'll be the legend of KANTO,\n"
+	.string "not you!$"
 
 @ Translated in RB as "{RIVAL}: What? Why do I have 2 POKéMON? You should catch some more too!"
 Route22_Text_RivalShouldCatchSomeMons::
@@ -38,6 +42,8 @@ Route22_Text_LateRivalIntro::
 	.string "That's cool!\p"
 	.string "Then I'll whip you, {PLAYER}, as a\n"
 	.string "warm-up for the POKéMON LEAGUE!\p"
+	.string "One of us will be a KANTO legend\n"
+	.string "after today!\p"
 	.string "Come on!$"
 
 Route22_Text_LateRivalDefeat::
@@ -47,6 +53,8 @@ Route22_Text_LateRivalDefeat::
 Route22_Text_LateRivalPostBattle::
 	.string "That loosened me up.\n"
 	.string "I'm ready for the POKéMON LEAGUE!\p"
+	.string "The legends of KANTO are waiting\n"
+	.string "for me!\p"
 	.string "{PLAYER}, you need more practice.\p"
 	.string "But hey, you know that!\n"
 	.string "I'm out of here. Smell ya!$"

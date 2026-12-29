@@ -34,7 +34,9 @@ PalletTown_ProfessorOaksLab_Text_RivalLetsCheckOutMons::
 PalletTown_ProfessorOaksLab_Text_RivalDefeat::
     .string "WHAT?\n"
     .string "Unbelievable!\l"
-    .string "I picked the wrong POKéMON!$"
+    .string "I picked the wrong POKéMON!\p"
+    .string "Fine. I'll train harder and\n"
+    .string "write my own legend!$"
 
 @ Also used for early Route 22 battle
 Text_RivalVictory::
@@ -82,6 +84,8 @@ PalletTown_ProfessorOaksLab_Text_OakThreeMonsChooseOne::
     .string "POKéMON TRAINER.\p"
     .string "But now, in my old age, I have\n"
     .string "only these three left.\p"
+    .string "Each one is rare. Each one could\n"
+    .string "become a legend of KANTO.\p"
     .string "You can have one.\n"
     .string "Go on, choose!$"
 
@@ -303,6 +307,10 @@ PalletTown_ProfessorOaksLab_Text_OakSightingsOfRareMons::
     .string "of many rare POKéMON species.\p"
     .string "I'm talking about POKéMON that\n"
     .string "have never been seen in KANTO.\p"
+    .string "Some call them the legends of\n"
+    .string "old KANTO. Others call them myth.\p"
+    .string "Some call them the legends of\n"
+    .string "old KANTO. Others call them myth.\p"
     .string "I would love to go see things for\n"
     .string "myself, but I'm much too old.\p"
     .string "Since I can't do it, {PLAYER}, I'd\n"
