@@ -1,4 +1,20 @@
-# Pokémon FireRed and LeafGreen
+# POKEMON LEGENDS OF KANTO
+
+POKEMON LEGENDS OF KANTO is a GBA ROM hack built on the pret/pokefirered
+decompilation. It keeps the Kanto adventure and engine, adds Chimchar,
+Sobble and Bulbasaur as the starters, expands the story and sign text,
+and strengthens Gym Leader, Elite Four and Champion teams.
+
+- Release notes: [docs/release_notes.md](docs/release_notes.md)
+- Testing report: [docs/testing_report.md](docs/testing_report.md)
+- Build information: [docs/build_info.md](docs/build_info.md)
+- Bug log: [docs/bug_log.md](docs/bug_log.md)
+- Static checks: `python3 tools/verify_game.py`
+- ROM header checks: `python3 tools/check_rom.py`
+
+---
+
+# Pokémon FireRed and LeafGreen (upstream decompilation)
 
 This is a decompilation of English Pokémon FireRed and LeafGreen.
 

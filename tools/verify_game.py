@@ -249,6 +249,31 @@ for mc in ("MAP_PALLET_TOWN", "MAP_VIRIDIAN_CITY", "MAP_PEWTER_CITY", "MAP_CERUL
     if mc not in map_consts:
         fail(f"missing required map constant {mc}")
 
+# ------------------------------------------------------------ starter logic
+lab = read("data/maps/PalletTown_ProfessorOaksLab/scripts.inc")
+starter_blocks = {
+    "Bulbasaur": ("LOCALID_CHARMANDER_BALL", "BULBASAUR", "CHIMCHAR"),
+    "Squirtle": ("LOCALID_BULBASAUR_BALL", "SOBBLE", "BULBASAUR"),
+    "Charmander": ("LOCALID_SQUIRTLE_BALL", "CHIMCHAR", "SOBBLE"),
+}
+for ball, (rival_id, player_sp, rival_sp) in starter_blocks.items():
+    m = re.search(r"PalletTown_ProfessorOaksLab_EventScript_" + ball + r"Ball::(.*?)\n\n", lab, re.S)
+    if not m:
+        fail(f"starter script {ball}Ball not found")
+        continue
+    body = m.group(1)
+    if f"PLAYER_STARTER_SPECIES, SPECIES_{player_sp}" not in body:
+        fail(f"starter {ball}: player species is not {player_sp}")
+    if f"RIVAL_STARTER_SPECIES, SPECIES_{rival_sp}" not in body:
+        fail(f"starter {ball}: rival species is not {rival_sp}")
+    if f"RIVAL_STARTER_ID, {rival_id}" not in body:
+        fail(f"starter {ball}: rival ball id is not {rival_id}")
+# Rival battle parties must hold the rival species selected in the lab.
+for short, sp_ in (("Squirtle", "SOBBLE"), ("Bulbasaur", "BULBASAUR"), ("Charmander", "CHIMCHAR")):
+    m = re.search(r"sParty_RivalOaksLab" + short + r"\[\] = \{(.*?)\n\};", tp, re.S)
+    if not m or f"SPECIES_{sp_}" not in m.group(1):
+        fail(f"rival lab party {short} does not use {sp_}")
+
 # ------------------------------------------------------------ world checks
 import json
 layouts_raw = read("data/layouts/layouts.json").strip()

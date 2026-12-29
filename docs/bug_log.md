@@ -33,9 +33,31 @@ This file tracks bugs, limitations and open items found during development.
 - Status: Accepted (data format limit)
 - Details: `expYield` is a `u8`. Inteleon's value is capped at 255.
 
+### BUG-005 - In-game "FIRE" title graphic is unchanged
+- Status: Open (cosmetic, not changed on purpose)
+- Details: The ROM header title is `POKEMON LOK`, and all story text uses
+  the "Legends of Kanto" theme. The title screen tilemap still shows the
+  original FireRed graphic. Changing tilemaps without emulator testing is
+  risky, so it was left untouched.
+
+### BUG-006 - No new maps were added
+- Status: Open (planned, not implemented)
+- Details: Phase 5 verified all existing maps, connections and warps, but
+  did not add new secret areas. New maps need emulator testing of warps,
+  collisions and event flags to rule out softlocks. None are included.
+
+### BUG-007 - `make` may not relink after a `config.mk` change
+- Status: Known build-system behavior
+- Details: `config.mk` is not a make dependency of the ELF/ROM rules.
+  After changing `config.mk` (for example the ROM title), remove
+  `pokefirered.elf` and `pokefirered.gba` before running `make`.
+
 ## Fixed during development
 
 - Pokedex text with `\n` escapes was broken by a regex replacement.
   Fixed by using a function replacement (Phase 2).
 - Pokedex category names longer than ~11 characters were rejected.
   Fixed by using shorter categories (Phase 2).
+- ROM header title still said `POKEMON FIRE` after changing `config.mk`.
+  Fixed by deleting `pokefirered.elf` and `pokefirered.gba` to force a
+  relink (Phase 7).
