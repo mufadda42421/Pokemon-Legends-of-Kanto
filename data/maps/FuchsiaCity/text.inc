@@ -21,7 +21,7 @@ FuchsiaCity_Text_ItemBallInThere::
 
 FuchsiaCity_Text_CitySign::
     .string "FUCHSIA CITY\n"
-    .string "Behold! It's Passion Pink!$"
+    .string "Where KANTO Legends Roam Wild!$"
 
 FuchsiaCity_Text_SafariZoneSign::
     .string "POKéMON PARADISE\n"

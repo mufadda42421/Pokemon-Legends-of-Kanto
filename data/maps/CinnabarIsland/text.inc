@@ -15,7 +15,7 @@ CinnabarIsland_Text_ScientistsExperimentInMansion::
 
 CinnabarIsland_Text_IslandSign::
     .string "CINNABAR ISLAND\n"
-    .string "The Fiery Town of Burning Desire$"
+    .string "The Fiery Town of Burning Legends$"
 
 CinnabarIsland_Text_PokemonLab::
     .string "POKéMON LAB$"

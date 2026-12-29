@@ -249,6 +249,78 @@ for mc in ("MAP_PALLET_TOWN", "MAP_VIRIDIAN_CITY", "MAP_PEWTER_CITY", "MAP_CERUL
     if mc not in map_consts:
         fail(f"missing required map constant {mc}")
 
+# ------------------------------------------------------------ world checks
+import json
+layouts_raw = read("data/layouts/layouts.json").strip()
+layouts_data = json.loads(layouts_raw)
+layout_ids = {l["id"] for l in layouts_data["layouts"] if "id" in l}
+for l in layouts_data["layouts"]:
+    if "id" not in l:
+        continue
+    for key in ("border_filepath", "blockdata_filepath"):
+        if not os.path.isfile(os.path.join(ROOT, l[key])):
+            fail(f"layout {l['id']}: missing file {l[key]}")
+song_consts = set(re.findall(r"#define\s+(MUS_\w+)\s", read("include/constants/songs.h")))
+mapsec_consts = set(re.findall(r"\b(MAPSEC_\w+)\b", read("include/constants/region_map_sections.h")))
+map_jsons = {}
+for d in sorted(map_dirs):
+    base = os.path.join(ROOT, "data/maps", d)
+    for f in ("map.json", "header.inc", "events.inc", "scripts.inc"):
+        if not os.path.isfile(os.path.join(base, f)):
+            fail(f"map {d}: missing {f}")
+    try:
+        with open(os.path.join(base, "map.json"), encoding="utf-8") as fh:
+            mj = json.load(fh)
+    except Exception as e:
+        fail(f"map {d}: invalid map.json: {e}")
+        continue
+    map_jsons[d] = mj
+    if mj.get("id") not in map_consts:
+        fail(f"map {d}: id {mj.get('id')} not in map_groups.h")
+    if mj.get("layout") not in layout_ids:
+        fail(f"map {d}: unknown layout {mj.get('layout')}")
+    if mj.get("music") not in song_consts:
+        fail(f"map {d}: unknown music {mj.get('music')}")
+    if mj.get("region_map_section") not in mapsec_consts:
+        fail(f"map {d}: unknown map section {mj.get('region_map_section')}")
+
+conn_count = 0
+warp_links = 0
+for d, mj in map_jsons.items():
+    for c in (mj.get("connections") or []):
+        conn_count += 1
+        target = c.get("map")
+        tdir = next((t for t, tm in map_jsons.items() if tm.get("id") == target), None)
+        if tdir is None:
+            fail(f"map {d}: connection to unknown map {target}")
+            continue
+        back = [b for b in (map_jsons[tdir].get("connections") or []) if b.get("map") == mj.get("id")]
+        # Known original FireRed exceptions: Saffron City connects to
+        # Route 5-8 through gate buildings (one-way map connections), and
+        # the Prototype_SeviiIsle maps are unused leftovers.
+        allowed_oneway = d.startswith("Prototype_") or (
+            d == "SaffronCity" and target in ("MAP_ROUTE5", "MAP_ROUTE6", "MAP_ROUTE7", "MAP_ROUTE8"))
+        if not back and not allowed_oneway:
+            fail(f"map {d}: connection to {target} is not reciprocal")
+    for w in (mj.get("warp_events") or []):
+        warp_links += 1
+        target = w.get("dest_map")
+        if target == "MAP_DYNAMIC":
+            continue
+        tdir = next((t for t, tm in map_jsons.items() if tm.get("id") == target), None)
+        if tdir is None:
+            fail(f"map {d}: warp to unknown map {target}")
+            continue
+        twarps = (map_jsons[tdir].get("warp_events") or [])
+        try:
+            wid = int(w.get("dest_warp_id", "1"))
+        except ValueError:
+            fail(f"map {d}: invalid dest_warp_id {w.get('dest_warp_id')}")
+            continue
+        if not (0 <= wid < len(twarps)):
+            fail(f"map {d}: warp {w.get('dest_warp_id')} -> {target} has only {len(twarps)} warps")
+print(f"map json: {len(map_jsons)} maps, {conn_count} connections, {warp_links} warps")
+
 # ------------------------------------------------------------------- report
 total_ok = not errors
 print(f"species: {len(species_ids)} names, {num_species} slots")

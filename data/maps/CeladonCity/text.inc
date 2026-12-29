@@ -45,7 +45,7 @@ CeladonCity_Text_ExplainXAccuracyDireHit::
 
 CeladonCity_Text_CitySign::
     .string "CELADON CITY\n"
-    .string "The City of Rainbow Dreams$"
+    .string "The City of Rainbow Legends$"
 
 CeladonCity_Text_GymSign::
     .string "CELADON CITY POKéMON GYM\n"

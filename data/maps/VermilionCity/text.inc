@@ -31,7 +31,7 @@ VermilionCity_Text_SSAnneVisitsOnceAYear::
 
 VermilionCity_Text_CitySign::
     .string "VERMILION CITY\n"
-    .string "The Port of Exquisite Sunsets$"
+    .string "The Port Where Legends Set Sail$"
 
 VermilionCity_Text_SnorlaxBlockingRoute12::
     .string "NOTICE!\p"

@@ -64,7 +64,7 @@ SaffronCity_Text_HesTakingASnooze::
 
 SaffronCity_Text_CitySign::
     .string "SAFFRON CITY\n"
-    .string "Shining, Golden Land of Commerce$"
+    .string "Golden Crossroads of Legends$"
 
 SaffronCity_Text_FightingDojo::
     .string "FIGHTING DOJO$"

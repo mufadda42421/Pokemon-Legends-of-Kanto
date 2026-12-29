@@ -101,7 +101,7 @@ ViridianCity_Text_TooBusyForTeachyTV::
 
 ViridianCity_Text_CitySign::
     .string "VIRIDIAN CITY \n"
-    .string "The Eternally Green Paradise$"
+    .string "Where Green Legends Awaken$"
 
 ViridianCity_Text_CatchMonsForEasierBattles::
     .string "TRAINER TIPS\p"
