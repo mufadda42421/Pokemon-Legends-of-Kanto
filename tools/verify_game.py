@@ -1,0 +1,266 @@
+#!/usr/bin/env python3
+"""Static consistency checks for POKEMON LEGENDS OF KANTO.
+
+Checks species data, learnsets, evolutions, trainer parties, Pokemon
+graphics and map warps/connections.  Prints PASS/FAIL lines and exits
+non-zero on any failure.  Read-only: it does not modify any file.
+"""
+import os
+import re
+import sys
+import glob
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+errors = []
+
+
+def fail(msg):
+    errors.append(msg)
+
+
+def read(rel):
+    with open(os.path.join(ROOT, rel), encoding="utf-8", errors="replace") as f:
+        return f.read()
+
+
+def parse_defines(rel, pattern=r"^#define\s+(\w+)\s+(.+?)\s*(?:/.*)?$"):
+    out = {}
+    for line in read(rel).splitlines():
+        m = re.match(pattern, line)
+        if not m:
+            continue
+        name, val = m.group(1), m.group(2).strip()
+        out[name] = val
+    return out
+
+
+def resolve(name, defs, depth=0):
+    if depth > 8:
+        return None
+    val = defs.get(name)
+    if val is None:
+        return None
+    if re.fullmatch(r"-?\d+", val):
+        return int(val)
+    if re.fullmatch(r"\w+", val):
+        return resolve(val, defs, depth + 1)
+    # simple arithmetic such as (1 << 8) is left unresolved
+    return None
+
+
+# ---------------------------------------------------------------- species
+species_defs = parse_defines("include/constants/species.h")
+num_species = resolve("NUM_SPECIES", species_defs)
+if num_species is None:
+    fail("cannot resolve NUM_SPECIES")
+    num_species = 0
+species_ids = {}
+for name in species_defs:
+    if not name.startswith("SPECIES_"):
+        continue
+    val = resolve(name, species_defs)
+    if val is not None and val > 0 and val < num_species:
+        species_ids[name] = val
+species_by_id = {}
+for name, sid in species_ids.items():
+    if sid in species_by_id and name != "SPECIES_" + name[8:]:
+        # aliases share the same id on purpose; only report 3+ distinct names
+        pass
+    species_by_id.setdefault(sid, []).append(name)
+
+# duplicate species ids: aliases are allowed only as pure aliases (same value)
+species_info = read("src/data/pokemon/species_info.h")
+info_entries = re.findall(r"^\s{4}\[(SPECIES_\w+)\]\s*=\s*(?:\{|$)", species_info, re.M)
+seen = set()
+for s in info_entries:
+    if s in seen:
+        fail(f"duplicate species_info entry: {s}")
+    seen.add(s)
+for name, sid in species_ids.items():
+    if sid == 0 or name in ("SPECIES_NONE", "SPECIES_EGG"):
+        continue
+    if name.startswith("SPECIES_OLD_UNOWN"):
+        continue
+    if name not in species_defs or not re.fullmatch(r"-?\d+", species_defs[name]):
+        continue  # alias name, shares the canonical slot entry
+    if name not in seen:
+        fail(f"species missing from gSpeciesInfo: {name}")
+
+# learnsets
+moves_defs = parse_defines("include/constants/moves.h")
+moves = {n for n in moves_defs if n.startswith("MOVE_") and resolve(n, moves_defs) is not None}
+learnsets = read("src/data/pokemon/level_up_learnsets.h")
+ls_blocks = re.findall(
+    r"static const u16 s(\w+)LevelUpLearnset\[\]\s*=\s*\{(.*?)\};", learnsets, re.S)
+if len(ls_blocks) == 0:
+    fail("no learnsets parsed")
+for entry in re.finditer(r"LEVEL_UP_MOVE\((\d+),\s*(\w+)\)", learnsets):
+    lvl, mv = int(entry.group(1)), entry.group(2)
+    if mv not in moves or resolve(mv, moves_defs) == 0:
+        fail(f"invalid move in learnset: {mv}")
+    if not (1 <= lvl <= 100):
+        fail(f"invalid learn level {lvl} for {mv}")
+for name, body in ls_blocks:
+    if "LEVEL_UP_END" not in body:
+        fail(f"learnset {name} missing LEVEL_UP_END")
+    if not re.search(r"LEVEL_UP_MOVE", body):
+        fail(f"learnset {name} has no moves")
+
+# TM/HM learnsets
+tmhm = read("src/data/pokemon/tmhm_learnsets.h")
+items_defs = parse_defines("include/constants/items.h")
+items = {n for n in items_defs if n.startswith("ITEM_")}
+for mv in re.findall(r"TMHM\(([A-Z0-9_]+)\)", tmhm):
+    if "ITEM_" + mv not in items:
+        fail(f"invalid TM/HM in learnset: {mv}")
+if tmhm.count("TMHM_LEARNSET") < 300:
+    fail("TM/HM learnset table looks incomplete")
+for slot in ("TREECKO", "GROVYLE", "SCEPTILE", "TORCHIC", "COMBUSKEN", "BLAZIKEN"):
+    if f"[SPECIES_{slot}]" not in tmhm:
+        fail(f"TM/HM learnset missing for starter slot {slot}")
+
+# evolutions
+evo = read("src/data/pokemon/evolution.h")
+evo_methods = parse_defines("include/constants/pokemon.h")
+for m in re.finditer(r"\[(SPECIES_\w+)\]\s*=\s*\{(.*?)\},", evo, re.S):
+    src, body = m.group(1), m.group(2)
+    if src in ("SPECIES_NONE", "SPECIES_EGG"):
+        continue
+    if src not in species_ids:
+        fail(f"evolution source is not a species: {src}")
+    for em in re.finditer(r"\{(EVO_\w+),\s*(\w+),\s*(SPECIES_\w+)\}", body):
+        method, param, target = em.groups()
+        if target not in species_ids or resolve(target, species_defs) == 0:
+            fail(f"invalid evolution target {target} from {src}")
+        if method == "EVO_LEVEL":
+            if not param.isdigit() or not (1 <= int(param) <= 100):
+                fail(f"invalid evolution level {param} from {src}")
+        elif method == "EVO_ITEM":
+            if param not in parse_defines("include/constants/items.h"):
+                fail(f"invalid evolution item {param} from {src}")
+        elif method not in ("EVO_TRADE", "EVO_TRADE_ITEM", "EVO_FRIENDSHIP", "EVO_BEAUTY", "EVO_SPECIAL"):
+            fail(f"unknown evolution method {method} from {src}")
+for slot, name in (("TREECKO", "CHIMCHAR"), ("GROVYLE", "MONFERNO"),
+                    ("TORCHIC", "SOBBLE"), ("COMBUSKEN", "DRIZZLE")):
+    if not re.search(r"\[SPECIES_" + slot + r"\]\s*=\s*\{\{", evo):
+        fail(f"starter evolution missing for {name}")
+
+# ------------------------------------------------------------ trainer parties
+tp = read("src/data/trainer_parties.h")
+party_blocks = list(re.finditer(
+    r"static const struct TrainerMon\w+ (sParty_\w+)\[\]\s*=\s*\{(.*?)\n\};", tp, re.S))
+if len(party_blocks) < 100:
+    fail(f"too few trainer parties parsed: {len(party_blocks)}")
+checked_mons = 0
+for m in party_blocks:
+    pname, body = m.group(1), m.group(2)
+    if "DUMMY_TRAINER" in body:
+        continue
+    mons = body.count(".species")
+    if mons == 0:
+        fail(f"trainer party {pname} has no species")
+    if mons > 6:
+        fail(f"trainer party {pname} has {mons} mons (>6)")
+    for mm in re.finditer(r"\.species\s*=\s*(SPECIES_\w+)", body):
+        sp_ = mm.group(1)
+        if sp_ not in species_ids or resolve(sp_, species_defs) in (0, None):
+            fail(f"{pname}: invalid species {sp_}")
+        checked_mons += 1
+    for mm in re.finditer(r"\.lvl\s*=\s*(\d+)", body):
+        lvl = int(mm.group(1))
+        if not (1 <= lvl <= 100):
+            fail(f"{pname}: invalid level {lvl}")
+    for mm in re.finditer(r"\.heldItem\s*=\s*(\w+)", body):
+        if mm.group(1) not in items:
+            fail(f"{pname}: invalid held item {mm.group(1)}")
+    for block in re.finditer(r"\.moves\s*=\s*\{([^}]*)\}", body):
+        for mv in re.findall(r"\w+", block.group(1)):
+            if mv not in moves:
+                fail(f"{pname}: invalid move {mv}")
+
+# ---------------------------------------------------------- pokemon graphics
+missing_gfx = []
+for name, sid in species_ids.items():
+    if name in ("SPECIES_NONE", "SPECIES_EGG") or name.startswith("SPECIES_OLD_UNOWN"):
+        continue
+    if name in species_defs and not re.fullmatch(r"-?\d+", species_defs[name]):
+        continue  # alias name, shares the canonical slot graphics
+    if name.startswith("SPECIES_UNOWN_") or name == "SPECIES_UNOWN":
+        continue
+    short = name[len("SPECIES_"):]
+    folder = short.lower()
+    base = os.path.join(ROOT, "graphics/pokemon", folder)
+    if folder == "castform":
+        for f in ("normal/front.png", "normal/back.png", "icon.png", "footprint.png"):
+            if not os.path.isfile(os.path.join(base, f)):
+                missing_gfx.append(f"graphics/pokemon/{folder}/{f}")
+        continue
+    for f in ("front.png", "back.png", "icon.png", "footprint.png", "normal.pal", "shiny.pal"):
+        if not os.path.isfile(os.path.join(base, f)):
+            missing_gfx.append(f"graphics/pokemon/{folder}/{f}")
+for f in missing_gfx:
+    fail(f"missing Pokemon graphic: {f}")
+for table, token in (("front_pic_table.h", "SPECIES_SPRITE"),
+                     ("back_pic_table.h", "SPECIES_SPRITE"),
+                     ("palette_table.h", "SPECIES_PAL"),
+                     ("shiny_palette_table.h", "SPECIES_SHINY_PAL")):
+    txt = read("src/data/pokemon_graphics/" + table)
+    for name in ("TREECKO", "GROVYLE", "SCEPTILE", "TORCHIC", "COMBUSKEN", "BLAZIKEN",
+                 "BULBASAUR", "IVYSAUR", "VENUSAUR"):
+        if f"{token}({name}," not in txt:
+            fail(f"{table}: missing {token}({name},...)")
+
+cry_dir = os.path.join(ROOT, "sound/direct_sound_samples/cries")
+cry_wavs = [f for f in os.listdir(cry_dir) if f.endswith(".wav")] if os.path.isdir(cry_dir) else []
+if len(cry_wavs) < 300:
+    fail(f"too few cry wav files: {len(cry_wavs)}")
+for n in ("treecko", "grovyle", "sceptile", "torchic", "combusken", "blaziken"):
+    p = os.path.join(cry_dir, n + ".wav")
+    if not os.path.isfile(p):
+        fail(f"missing cry: {n}.wav")
+    else:
+        with open(p, "rb") as fh:
+            hdr = fh.read(4)
+        if hdr != b"RIFF":
+            fail(f"cry is not RIFF WAV: {n}.wav")
+
+# --------------------------------------------------------------- maps/warps
+map_groups = read("include/constants/map_groups.h")
+map_consts = set(re.findall(r"#define\s+(MAP_\w+)\s+", map_groups))
+map_dirs = {d for d in os.listdir(os.path.join(ROOT, "data/maps"))
+            if os.path.isdir(os.path.join(ROOT, "data/maps", d))}
+warp_count = 0
+for inc in glob.glob(os.path.join(ROOT, "data/maps/*/events.inc")):
+    mpath = os.path.basename(os.path.dirname(inc))
+    txt = open(inc, encoding="utf-8", errors="replace").read()
+    for mm in re.finditer(r"warp_def\s+[^,\n]+,\s*[^,\n]+,\s*[^,\n]+,\s*\d+,\s*(MAP_\w+)", txt):
+        warp_count += 1
+        if mm.group(1) not in map_consts:
+            fail(f"{mpath}: warp targets unknown map {mm.group(1)}")
+for inc in glob.glob(os.path.join(ROOT, "data/maps/*/connections.inc")):
+    mpath = os.path.basename(os.path.dirname(inc))
+    txt = open(inc, encoding="utf-8", errors="replace").read()
+    for mm in re.finditer(r"connection\s+\w+,\s*-?\d+,\s*(MAP_\w+)", txt):
+        if mm.group(1) not in map_consts:
+            fail(f"{mpath}: connection targets unknown map {mm.group(1)}")
+for mc in ("MAP_PALLET_TOWN", "MAP_VIRIDIAN_CITY", "MAP_PEWTER_CITY", "MAP_CERULEAN_CITY",
+           "MAP_VERMILION_CITY", "MAP_CELADON_CITY", "MAP_LAVENDER_TOWN", "MAP_FUCHSIA_CITY",
+           "MAP_SAFFRON_CITY", "MAP_CINNABAR_ISLAND", "MAP_INDIGO_PLATEAU_EXTERIOR"):
+    if mc not in map_consts:
+        fail(f"missing required map constant {mc}")
+
+# ------------------------------------------------------------------- report
+total_ok = not errors
+print(f"species: {len(species_ids)} names, {num_species} slots")
+print(f"learnsets: {len(ls_blocks)} tables")
+print(f"trainer parties: {len(party_blocks)} blocks, {checked_mons} mons")
+print(f"map warps checked: {warp_count}")
+if total_ok:
+    print("ALL CHECKS PASSED")
+    sys.exit(0)
+print(f"FAILED: {len(errors)} issue(s)")
+for e in errors[:80]:
+    print(" - " + e)
+if len(errors) > 80:
+    print(f" ... and {len(errors) - 80} more")
+sys.exit(1)
