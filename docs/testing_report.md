@@ -51,6 +51,15 @@
   `142333622da5cee3bdf0cfed9836cd53969b74a4`.
 - Memory usage at link time: EWRAM 99.58%, IWRAM 91.02%, ROM 45.90%.
 
+## Story redevelopment check
+
+- The new introduction text and the Pallet lab Professor Brock text were
+  checked for line width: all edited lines are 36 characters or less.
+- `make -j2` after the edits exited 0.
+- `tools/verify_game.py` passed (ALL CHECKS PASSED).
+- `tools/check_rom.py` passed (ROM CHECKS PASSED).
+- The changed intro and lab scenes were not seen in an emulator.
+
 ## Not tested
 
 - Emulator gameplay (startup, starter selection in game, battles, map

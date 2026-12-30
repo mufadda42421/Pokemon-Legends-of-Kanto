@@ -52,6 +52,30 @@ This file tracks bugs, limitations and open items found during development.
   After changing `config.mk` (for example the ROM title), remove
   `pokefirered.elf` and `pokefirered.gba` before running `make`.
 
+### BUG-008 - Original protagonist over-world sprites still used
+- Status: Open (planned)
+- Details: The player still uses the original Red/Leaf over-world sprites
+  and battle back sprite. A new protagonist sprite set was not made yet.
+  New GBA pixel art needs palette and frame checks in an emulator.
+
+### BUG-009 - Red, Giovanni and Antonelli are not placed as story NPCs yet
+- Status: Open (planned)
+- Details: The new opening text introduces Red and Antonelli, but no new
+  map events or battle scripts exist for them yet. Giovanni still uses
+  his original sprite.
+
+### BUG-010 - Brock is still the Pewter Gym Leader in the Gym script
+- Status: Open (planned)
+- Details: Brock's lab NPC was switched to the Brock sprite, but the
+  Pewter City Gym script still runs the original Gym battle and badge
+  flow. The Gym role must be redesigned later.
+
+### BUG-011 - New chapters and maps are not implemented yet
+- Status: Open (planned)
+- Details: The new story is present in the introduction and lab text.
+  The eight new chapters, new interiors and Rocket executives still need
+  script, map and flag work.
+
 ## Fixed during development
 
 - Pokedex text with `\n` escapes was broken by a regex replacement.

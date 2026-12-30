@@ -9,6 +9,19 @@ Game code: `BPRE`
 
 ## What is in this release
 
+### Story and characters (Legends of Kanto redevelopment)
+- New opening narration: the game presents itself as a recording left by
+  the late Professor Oak. It introduces the changed Kanto, Red's
+  disappearance, the new Team Rocket and Antonelli.
+- Professor Oak is now framed as dead in the main timeline; his portrait
+  and speech are shown as a recorded message.
+- Professor Brock is now the NPC in the Pallet Town laboratory (the old
+  Oak lab). His starter scene dialogue says he left the Pewter Gym to
+  continue Oak's research after Oak died.
+- Rival, starter and early-game lab dialogue refers to Brock as the
+  current professor and to Oak as the late professor.
+- All new lines fit the 36-character text box width.
+
 ### Starters
 - Fire starter: Chimchar -> Monferno (Lv 14) -> Infernape (Lv 36)
 - Water starter: Sobble -> Drizzle (Lv 16) -> Inteleon (Lv 35)
