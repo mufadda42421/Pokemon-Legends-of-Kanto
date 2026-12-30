@@ -12,9 +12,16 @@
   slots have TM/HM entries.
 - Evolutions: every target species and item exists; levels are 1-100;
   Chimchar/Monferno and Sobble/Drizzle evolutions are present.
-- Trainer parties: 639 party blocks and 1,641 trainer Pokemon. Every species,
+- Trainer parties: 642 party blocks and 1,653 trainer Pokemon. Every species,
   move and held item exists. Party size is 1-6. Levels are 1-100.
   Uses the game's own placeholder (`DUMMY_TRAINER`) entries were skipped.
+- Story NPCs: Red (Cerulean City), Antonelli and elderly Giovanni
+  (Viridian City) are placed in `map.json`, have scripts, and start
+  battles with trainer IDs 743-745. `NUM_TRAINERS` is 746 (limit 768).
+- Title and naming: the Legends of Kanto title logo PNG and tilemap exist,
+  `src/graphics.c` points to them for all three title logo assets, and
+  the credits staff string says "Pokemon Legends of Kanto".
+  `Pokemon FireRed Version` is gone from `src/strings.c`.
 - Starter logic: the three ball scripts set the expected player and rival
   species and rival ball IDs. The three rival lab parties contain the
   expected rival species.
@@ -45,11 +52,17 @@
 - Phase 1 baseline built the untouched ROM and matched the official SHA1
   `41cb23d8dccc8ebd7c649cd8fbb58eeace6e2fdc`.
 - Every phase built with `make -j2` and exit status 0.
-- Final clean rebuild (after removing `build/firered`, `pokefirered.elf` and
-  `pokefirered.gba`) finished with exit status 0 and produced a ROM with
-  the same SHA1 as the incremental build:
+- An earlier clean rebuild (after removing `build/firered`,
+  `pokefirered.elf` and `pokefirered.gba`) finished with exit status 0
+  and produced a ROM with the same SHA1 as the incremental build:
   `142333622da5cee3bdf0cfed9836cd53969b74a4`.
+- Incremental build after adding the title logo and story NPCs: exit
+  status 0, SHA1 `d22a049f0e721ce215992160b62418268afc38a7`. A clean
+  rebuild was not repeated after this change.
 - Memory usage at link time: EWRAM 99.58%, IWRAM 91.02%, ROM 45.90%.
+- Title logo check: the generated tile sheet has 192 tiles and the
+  tilemap uses indexes 0-166. The decoded image was viewed and reads
+  "POKeMON LEGENDS OF KANTO".
 
 ## Story redevelopment check
 
@@ -59,6 +72,9 @@
 - `tools/verify_game.py` passed (ALL CHECKS PASSED).
 - `tools/check_rom.py` passed (ROM CHECKS PASSED).
 - The changed intro and lab scenes were not seen in an emulator.
+- The new title screen logo and the Red/Antonelli/Giovanni NPC battles
+  were not seen in an emulator. Map positions were checked against the
+  map collision data, not by walking to them in game.
 
 ## Not tested
 

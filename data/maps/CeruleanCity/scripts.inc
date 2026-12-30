@@ -356,3 +356,11 @@ CeruleanCity_EventScript_GymSign::
 	msgbox CeruleanCity_Text_GymSign
 	releaseall
 	end
+
+CeruleanCity_EventScript_Red::
+	lock
+	faceplayer
+	trainerbattle_single TRAINER_RED_KANTO, CeruleanCity_Text_RedIntro, CeruleanCity_Text_RedDefeat
+	msgbox CeruleanCity_Text_RedPostBattle
+	release
+	end

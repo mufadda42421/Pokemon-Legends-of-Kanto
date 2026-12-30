@@ -235,3 +235,19 @@ ViridianCity_EventScript_DoTutorialBattle::
 	giveitem ITEM_TEACHY_TV
 	msgbox ViridianCity_Text_WatchThatToLearnBasics
 	return
+
+ViridianCity_EventScript_Antonelli::
+	lock
+	faceplayer
+	trainerbattle_single TRAINER_ROCKET_EXEC_ANTONELLI, ViridianCity_Text_AntonelliIntro, ViridianCity_Text_AntonelliDefeat
+	msgbox ViridianCity_Text_AntonelliPostBattle
+	release
+	end
+
+ViridianCity_EventScript_ElderGiovanni::
+	lock
+	faceplayer
+	trainerbattle_single TRAINER_ELDER_GIOVANNI, ViridianCity_Text_ElderGiovanniIntro, ViridianCity_Text_ElderGiovanniDefeat
+	msgbox ViridianCity_Text_ElderGiovanniPostBattle
+	release
+	end

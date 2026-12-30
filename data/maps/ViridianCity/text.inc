@@ -123,3 +123,47 @@ ViridianCity_Text_GymSign::
 ViridianCity_Text_GymDoorsAreLocked::
     .string "VIRIDIAN GYM's doors are locked…$"
 
+ViridianCity_Text_AntonelliIntro::
+    .string "ANTONELLI: So this is the new\n"
+    .string "TRAINER from PALLET TOWN.\p"
+    .string "I am ANTONELLI.\n"
+    .string "TEAM ROCKET answers to me now.\p"
+    .string "My father GIOVANNI grew old.\n"
+    .string "He lost his nerve. I will not.\p"
+    .string "I will take all of KANTO!$"
+
+ViridianCity_Text_AntonelliDefeat::
+    .string "ANTONELLI: Tch!\n"
+    .string "A lucky first win, child.\p"
+    .string "This is not over.\n"
+    .string "TEAM ROCKET will return!$"
+
+ViridianCity_Text_AntonelliPostBattle::
+    .string "ANTONELLI: RED could not stop\n"
+    .string "my plans either.\p"
+    .string "KANTO will learn my name.\n"
+    .string "Remember it well.$"
+
+ViridianCity_Text_ElderGiovanniIntro::
+    .string "GIOVANNI: Hm.\n"
+    .string "You carry the fire of\n"
+    .string "a true TRAINER.\p"
+    .string "I once led TEAM ROCKET.\n"
+    .string "My son ANTONELLI leads now.\p"
+    .string "I came back to VIRIDIAN to\n"
+    .string "watch over my old GYM.\p"
+    .string "Show me your strength!$"
+
+ViridianCity_Text_ElderGiovanniDefeat::
+    .string "GIOVANNI: ...Power fades.\n"
+    .string "Even so, my heart burns.\p"
+    .string "You have a bright future,\n"
+    .string "child.$"
+
+ViridianCity_Text_ElderGiovanniPostBattle::
+    .string "GIOVANNI: BROCK left the\n"
+    .string "PEWTER GYM to teach.\p"
+    .string "I am too old to lead now.\n"
+    .string "But I can still warn you.\p"
+    .string "ANTONELLI will strike\n"
+    .string "where you are weakest.$"

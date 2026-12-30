@@ -21,6 +21,16 @@ Game code: `BPRE`
 - Rival, starter and early-game lab dialogue refers to Brock as the
   current professor and to Oak as the late professor.
 - All new lines fit the 36-character text box width.
+- Red is a story NPC in Cerulean City. He talks about Professor Oak and
+  Brock, then challenges the player with Pikachu, Charizard, Blastoise
+  and Venusaur.
+- Antonelli is a story NPC in Viridian City. He calls himself the new
+  leader of Team Rocket and challenges the player with Zubat, Ekans and
+  Koffing.
+- An elderly Giovanni is a story NPC in Viridian City near his old Gym.
+  He talks about his son Antonelli and Brock, then offers a hard optional
+  battle with Persian, Dugtrio, Nidoqueen, Nidoking and Rhydon.
+- Three new trainers were added at IDs 743-745.
 
 ### Starters
 - Fire starter: Chimchar -> Monferno (Lv 14) -> Infernape (Lv 36)
@@ -53,7 +63,12 @@ Game code: `BPRE`
 
 ### Presentation
 - ROM header title is `POKEMON LOK`.
-- All original graphics, music and sound effects are kept.
+- Title screen logo now reads "POKeMON LEGENDS OF KANTO". It replaces the
+  old "FIRERED VERSION" text and uses new tiles and a new tilemap under
+  `graphics/title_screen/legends/`.
+- Credits heading now reads "Pokemon Legends of Kanto Staff" instead of
+  "Pokemon FireRed Version Staff".
+- All other original graphics, music and sound effects are kept.
 
 ## How to build
 
@@ -88,3 +103,10 @@ See `docs/testing_report.md` for the full test report.
   an 8-bit value.
 - No new maps were added. New areas need emulator testing to rule out
   softlocks, so the world phase focused on integrity checks and text.
+- The player still uses the original Red/Leaf overworld and battle
+  sprites. New protagonist sprites are not in this build.
+- Antonelli and the elderly Giovanni use existing overworld sprites.
+- Brock is the lab professor in Pallet Town, but the Pewter Gym script
+  still uses the original Brock Gym battle.
+- The new title screen logo, Red/Antonelli/Giovanni NPCs and their battles
+  were not seen in an emulator.

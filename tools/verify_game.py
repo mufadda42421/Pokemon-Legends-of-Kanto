@@ -346,12 +346,60 @@ for d, mj in map_jsons.items():
             fail(f"map {d}: warp {w.get('dest_warp_id')} -> {target} has only {len(twarps)} warps")
 print(f"map json: {len(map_jsons)} maps, {conn_count} connections, {warp_links} warps")
 
+# ------------------------------------------------------------ story NPCs
+opp_txt = read("include/constants/opponents.h")
+num_trainers = resolve("NUM_TRAINERS", parse_defines("include/constants/opponents.h"))
+max_trainers = resolve("MAX_TRAINERS_COUNT", parse_defines("include/constants/opponents.h"))
+if num_trainers is None or max_trainers is None or num_trainers > max_trainers:
+    fail("NUM_TRAINERS is missing or larger than MAX_TRAINERS_COUNT")
+trainers_txt = read("src/data/trainers.h")
+story_npcs = [
+    ("ViridianCity", "OBJ_EVENT_GFX_ROCKET_M", "ViridianCity_EventScript_Antonelli",
+     "TRAINER_ROCKET_EXEC_ANTONELLI", "RocketExecAntonelli"),
+    ("ViridianCity", "OBJ_EVENT_GFX_GIOVANNI", "ViridianCity_EventScript_ElderGiovanni",
+     "TRAINER_ELDER_GIOVANNI", "ElderGiovanni"),
+    ("CeruleanCity", "OBJ_EVENT_GFX_RED_NORMAL", "CeruleanCity_EventScript_Red",
+     "TRAINER_RED_KANTO", "RedKanto"),
+]
+for mp, gfx, script, trainer, party in story_npcs:
+    if f"#define {trainer} " not in opp_txt:
+        fail(f"story trainer constant missing: {trainer}")
+    if f"[{trainer}]" not in trainers_txt or f"sParty_{party}" not in trainers_txt:
+        fail(f"trainer table entry missing: {trainer}")
+    if f"sParty_{party}[]" not in tp:
+        fail(f"trainer party missing: sParty_{party}")
+    mj = map_jsons.get(mp)
+    if not mj or not any(o.get("graphics_id") == gfx and o.get("script") == script
+                         for o in mj.get("object_events", [])):
+        fail(f"{mp}: story NPC {script} is not placed in map.json")
+    sc = read(f"data/maps/{mp}/scripts.inc")
+    if f"{script}::" not in sc:
+        fail(f"{mp}: script {script} not defined")
+    if f"trainerbattle_single {trainer}" not in sc:
+        fail(f"{mp}: {script} does not start battle with {trainer}")
+
+# ------------------------------------------------------------ title and naming
+for rel in ("graphics/title_screen/legends/game_title_logo.png",
+            "graphics/title_screen/legends/game_title_logo.bin"):
+    if not os.path.isfile(os.path.join(ROOT, rel)):
+        fail(f"missing title logo asset: {rel}")
+gfx_c = read("src/graphics.c")
+for ext in ("gbapal", "8bpp.lz", "bin.lz"):
+    if f"graphics/title_screen/legends/game_title_logo.{ext}" not in gfx_c:
+        fail(f"graphics.c does not use Legends of Kanto title logo {ext}")
+strings_c = read("src/strings.c")
+if "Pokémon Legends of Kanto\\nStaff" not in strings_c:
+    fail("credits staff title does not say Legends of Kanto")
+if "Pokémon FireRed Version" in strings_c:
+    fail("credits still contain the FireRed title")
+
 # ------------------------------------------------------------------- report
 total_ok = not errors
 print(f"species: {len(species_ids)} names, {num_species} slots")
 print(f"learnsets: {len(ls_blocks)} tables")
 print(f"trainer parties: {len(party_blocks)} blocks, {checked_mons} mons")
 print(f"map warps checked: {warp_count}")
+print(f"trainers: {num_trainers} ids, {len(story_npcs)} story NPC encounters")
 if total_ok:
     print("ALL CHECKS PASSED")
     sys.exit(0)
