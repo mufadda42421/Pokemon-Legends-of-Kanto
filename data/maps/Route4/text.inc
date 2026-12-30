@@ -72,8 +72,10 @@ Text_MegaKickTaught::
 
 Route4_Text_PeopleLikeAndRespectBrock::
     .string "Oh, wow, that's the BOULDERBADGE!\n"
-    .string "You got it from BROCK, didn't you?\p"
-    .string "BROCK is cool. He's not just tough.\n"
+    .string "You got it from FLINT, didn't you?\p"
+    .string "FLINT is cool. He's not just tough.\n"
     .string "People like and respect him.\p"
+    .string "BROCK stepped down to run his lab.\n"
+    .string "He's still a hero to me.\p"
     .string "I want to become a GYM LEADER\n"
-    .string "like him.$"
+    .string "like FLINT.$"

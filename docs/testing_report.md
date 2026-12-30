@@ -12,12 +12,20 @@
   slots have TM/HM entries.
 - Evolutions: every target species and item exists; levels are 1-100;
   Chimchar/Monferno and Sobble/Drizzle evolutions are present.
-- Trainer parties: 642 party blocks and 1,653 trainer Pokemon. Every species,
+- Trainer parties: 643 party blocks and 1,655 trainer Pokemon. Every species,
   move and held item exists. Party size is 1-6. Levels are 1-100.
   Uses the game's own placeholder (`DUMMY_TRAINER`) entries were skipped.
 - Story NPCs: Red (Cerulean City), Antonelli and elderly Giovanni
   (Viridian City) are placed in `map.json`, have scripts, and start
-  battles with trainer IDs 743-745. `NUM_TRAINERS` is 746 (limit 768).
+  battles with trainer IDs 743-745. `NUM_TRAINERS` is 747 (limit 768).
+- Pewter Gym: Brock is removed from the Gym map, and FLINT
+  (`OBJ_EVENT_GFX_HIKER`) is placed at (6,5) with trainer ID 746 and party
+  `sParty_LeaderFlint`. The Gym script starts the FLINT battle, sets
+  `FLAG_DEFEATED_BROCK` and `FLAG_BADGE01_GET`, gives TM39 (flag
+  `FLAG_GOT_TM39_FROM_BROCK`), sets the running-shoes aid trigger and
+  `set_gym_trainers 1`. Gym text says "LEADER: FLINT" and not
+  "LEADER: BROCK". Edited text lines in the Gym, Pewter City, Route 4
+  and Mt. Moon files are 36 visible characters or less.
 - Title and naming: the Legends of Kanto title logo PNG and tilemap exist,
   `src/graphics.c` points to them for all three title logo assets, and
   the credits staff string says "Pokemon Legends of Kanto".
@@ -59,6 +67,10 @@
 - Incremental build after adding the title logo and story NPCs: exit
   status 0, SHA1 `d22a049f0e721ce215992160b62418268afc38a7`. A clean
   rebuild was not repeated after this change.
+- Incremental build after the Pewter Gym leader change: exit status 0,
+  SHA1 `8cb91a3ef24c26b105e7010b9fc89e5136ae171b`. Memory usage:
+  EWRAM 99.58%, IWRAM 91.02%, ROM 45.90%. A clean rebuild was not
+  repeated after this change.
 - Memory usage at link time: EWRAM 99.58%, IWRAM 91.02%, ROM 45.90%.
 - Title logo check: the generated tile sheet has 192 tiles and the
   tilemap uses indexes 0-166. The decoded image was viewed and reads
@@ -75,6 +87,9 @@
 - The new title screen logo and the Red/Antonelli/Giovanni NPC battles
   were not seen in an emulator. Map positions were checked against the
   map collision data, not by walking to them in game.
+- The new Pewter Gym Leader FLINT, his battle, the badge/TM39 reward and
+  the changed Gym text were checked by build and static checks only, not
+  in an emulator.
 
 ## Not tested
 

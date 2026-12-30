@@ -10953,3 +10953,18 @@ static const struct TrainerMonNoItemDefaultMoves sParty_ElderGiovanni[] = {
         .species = SPECIES_RHYDON,
     },
 };
+
+static const struct TrainerMonNoItemCustomMoves sParty_LeaderFlint[] = {
+    {
+        .iv = 0,
+        .lvl = 12,
+        .species = SPECIES_GEODUDE,
+        .moves = {MOVE_TACKLE, MOVE_DEFENSE_CURL, MOVE_ROCK_THROW, MOVE_ROCK_TOMB},
+    },
+    {
+        .iv = 0,
+        .lvl = 14,
+        .species = SPECIES_ONIX,
+        .moves = {MOVE_TACKLE, MOVE_BIND, MOVE_ROCK_THROW, MOVE_ROCK_TOMB},
+    },
+};

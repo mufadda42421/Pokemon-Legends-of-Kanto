@@ -31,6 +31,13 @@ Game code: `BPRE`
   He talks about his son Antonelli and Brock, then offers a hard optional
   battle with Persian, Dugtrio, Nidoqueen, Nidoking and Rhydon.
 - Three new trainers were added at IDs 743-745.
+- The Pewter City Gym is now led by FLINT, a new rock-type Gym Leader
+  (trainer ID 746). He says Brock left the Gym to run his lab in Pallet
+  Town. The Gym still gives the BOULDERBADGE and TM39. The Gym guide,
+  Gym sign, Gym statue, Pewter City NPCs, Route 4 badge talk, Mt. Moon
+  talk, Brock fame checker entries and the museum journal were updated.
+- The Pallet lab starter line "After PROF. BROCK died" was fixed to
+  "After PROF. OAK died".
 
 ### Starters
 - Fire starter: Chimchar -> Monferno (Lv 14) -> Infernape (Lv 36)
@@ -106,7 +113,6 @@ See `docs/testing_report.md` for the full test report.
 - The player still uses the original Red/Leaf overworld and battle
   sprites. New protagonist sprites are not in this build.
 - Antonelli and the elderly Giovanni use existing overworld sprites.
-- Brock is the lab professor in Pallet Town, but the Pewter Gym script
-  still uses the original Brock Gym battle.
-- The new title screen logo, Red/Antonelli/Giovanni NPCs and their battles
-  were not seen in an emulator.
+- The new title screen logo, Red/Antonelli/Giovanni NPCs and their
+  battles, and the new Pewter Gym Leader FLINT battle were not seen in
+  an emulator.

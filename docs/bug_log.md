@@ -69,11 +69,20 @@ This file tracks bugs, limitations and open items found during development.
   No new overworld art was made for them. None of these events were
   seen in an emulator.
 
-### BUG-010 - Brock is still the Pewter Gym Leader in the Gym script
-- Status: Open (planned)
-- Details: Brock's lab NPC was switched to the Brock sprite, but the
-  Pewter City Gym script still runs the original Gym battle and badge
-  flow. The Gym role must be redesigned later.
+### BUG-010 - Pewter Gym leader replaced after Brock became professor
+- Status: Fixed (not seen in an emulator)
+- Details: Brock is no longer in the Pewter Gym. The Gym is now led by
+  an original character, FLINT (Hiker sprite and trainer pic, trainer ID
+  746). He uses a rock-type team (Geodude Lv 12, Onix Lv 14) and
+  announces that Brock left the Gym to run his lab in Pallet Town. The
+  badge flow is the same as before: winning sets FLAG_DEFEATED_BROCK and
+  FLAG_BADGE01_GET, gives TM39, sets the running-shoes aide trigger and
+  hides the Gym guide. Gym dialogue, statue, Gym sign, Gym guide, Route 4
+  badge talk, Mt. Moon talk, Brock fame checker entries and the museum
+  journal entry now refer to FLINT as leader and Brock as professor.
+  FLAG_DEFEATED_BROCK and FLAG_GOT_TM39_FROM_BROCK keep their old names
+  for save compatibility. The new leader battle and badge text were not
+  seen in an emulator.
 
 ### BUG-011 - New chapters and maps are not implemented yet
 - Status: Open (planned)
@@ -83,6 +92,9 @@ This file tracks bugs, limitations and open items found during development.
 
 ## Fixed during development
 
+- Pallet lab starter text said "After PROF. BROCK died", which
+  contradicted the living Professor Brock in the same room. Fixed to
+  "After PROF. OAK died".
 - Title screen logo and credits title said "Pokemon FireRed Version".
   Fixed by generating `graphics/title_screen/legends/game_title_logo.*`
   and updating `src/graphics.c` and `src/strings.c`.

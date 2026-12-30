@@ -1,44 +1,38 @@
-PewterCity_Gym_Text_BrockIntro::
-    .string "So, you're here. I'm BROCK.\n"
-    .string "I'm PEWTER's GYM LEADER.\p"
-    .string "My rock-hard willpower is evident\n"
-    .string "even in my POKéMON.\p"
-    .string "My POKéMON are all rock hard, and\n"
-    .string "have true-grit determination.\p"
-    .string "That's right - my POKéMON are all\n"
-    .string "the ROCK type!\p"
-    .string "Fuhaha! You're going to challenge\n"
-    .string "me knowing that you'll lose?\p"
-    .string "That's the TRAINER's honor that\n"
-    .string "compels you to challenge me.\p"
-    .string "Fine, then!\n"
-    .string "Show me your best!{PLAY_BGM}{MUS_ENCOUNTER_GYM_LEADER}$"
+PewterCity_Gym_Text_FlintIntro::
+    .string "So, you're here.\n"
+    .string "I'm FLINT. I run this GYM.\p"
+    .string "BROCK left the GYM to run\n"
+    .string "his lab in PALLET TOWN.\p"
+    .string "I took his place, and I'm\n"
+    .string "just as tough as he was.\p"
+    .string "My POKéMON are all rock hard.\n"
+    .string "They're all the ROCK type!\p"
+    .string "Think you can break through\n"
+    .string "solid rock? Show me your best!{PLAY_BGM}{MUS_ENCOUNTER_GYM_LEADER}$"
 
-@ NOTE: This defeat text actually causes a buffer overflow. It's too long for the gDisplayedStringBattle
-@ buffer that it's put into, and it stomps all over the gBattleTextBuffs after, as well as the otherwise
-@ unused array after that, sFlickerArray. Perhaps that's the reason why said array exists.
-PewterCity_Gym_Text_BrockDefeat::
-    .string "I took you for granted, and so\n"
-    .string "I lost.\p"
-    .string "As proof of your victory, I confer\n"
-    .string "on you this…the official POKéMON\l"
-    .string "LEAGUE BOULDERBADGE.\p"
+PewterCity_Gym_Text_FlintDefeat::
+    .string "I took you for granted,\n"
+    .string "and so I lost.\p"
+    .string "As proof of your victory,\n"
+    .string "I confer on you this…\p"
+    .string "The official POKéMON\n"
+    .string "LEAGUE BOULDERBADGE!\p"
     .string "{FONT_NORMAL}{PLAYER} received the BOULDERBADGE\n"
-    .string "from BROCK!{PAUSE_MUSIC}{PLAY_BGM}{MUS_OBTAIN_BADGE}{PAUSE 0xFE}{PAUSE 0x56}{RESUME_MUSIC}\p"
-    .string "{FONT_MALE}Just having the BOULDERBADGE makes\n"
-    .string "your POKéMON more powerful.\p"
-    .string "It also enables the use of the\n"
-    .string "move FLASH outside of battle.\p"
-    .string "Of course, a POKéMON must know the\n"
-    .string "move FLASH to use it.$"
+    .string "from FLINT!{PAUSE_MUSIC}{PLAY_BGM}{MUS_OBTAIN_BADGE}{PAUSE 0xFE}{PAUSE 0x56}{RESUME_MUSIC}\p"
+    .string "{FONT_MALE}The BOULDERBADGE boosts\n"
+    .string "your POKéMON's power.\p"
+    .string "It also lets you use FLASH\n"
+    .string "outside of battle.\p"
+    .string "Of course, a POKéMON must know\n"
+    .string "the move FLASH to use it.$"
 
 PewterCity_Gym_Text_TakeThisWithYou::
     .string "Wait!\n"
     .string "Take this with you.$"
 
-PewterCity_Gym_Text_ReceivedTM39FromBrock::
+PewterCity_Gym_Text_ReceivedTM39FromFlint::
     .string "{PLAYER} received TM39\n"
-    .string "from BROCK.$"
+    .string "from FLINT.$"
 
 PewterCity_Gym_Text_ExplainTM39::
     .string "A TM, Technical Machine, contains a\n"
@@ -53,7 +47,7 @@ PewterCity_Gym_Text_ExplainTM39::
     .string "It hurls boulders at the foe and\n"
     .string "lowers its SPEED.$"
 
-PewterCity_Gym_Text_BrockPostBattle::
+PewterCity_Gym_Text_FlintPostBattle::
     .string "There are all kinds of TRAINERS in\n"
     .string "this huge world of ours.\p"
     .string "You appear to be very gifted as a\n"
@@ -67,8 +61,8 @@ PewterCity_Gym_Text_DontHaveRoomForThis::
 
 PewterCity_Gym_Text_LiamIntro::
     .string "Stop right there, kid!\p"
-    .string "You're ten thousand light-years \n"
-    .string "from facing BROCK!$"
+    .string "You're ten thousand light-years\n"
+    .string "from facing FLINT!$"
 
 PewterCity_Gym_Text_LiamDefeat::
     .string "Darn!\p"
@@ -77,7 +71,7 @@ PewterCity_Gym_Text_LiamDefeat::
 
 PewterCity_Gym_Text_LiamPostBattle::
     .string "You're pretty hot.\n"
-    .string "…But not as hot as BROCK!$"
+    .string "…But not as hot as FLINT!$"
 
 PewterCity_Gym_Text_LetMeTakeYouToTheTop::
     .string "Hiya!\n"
@@ -110,13 +104,12 @@ PewterCity_Gym_Text_YoureChampMaterial::
 
 PewterCity_Gym_Text_GymStatue::
     .string "PEWTER POKéMON GYM\n"
-    .string "LEADER: BROCK\p"
+    .string "LEADER: FLINT\p"
     .string "WINNING TRAINERS:\n"
     .string "{RIVAL}$"
 
 PewterCity_Gym_Text_GymStatuePlayerWon::
     .string "PEWTER POKéMON GYM\n"
-    .string "LEADER: BROCK\p"
+    .string "LEADER: FLINT\p"
     .string "WINNING TRAINERS:\n"
     .string "{RIVAL}, {PLAYER}$"
-

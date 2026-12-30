@@ -378,6 +378,64 @@ for mp, gfx, script, trainer, party in story_npcs:
     if f"trainerbattle_single {trainer}" not in sc:
         fail(f"{mp}: {script} does not start battle with {trainer}")
 
+# ----------------------------------------------------- Pewter Gym leader
+# Brock moved to the Pallet Town lab, so the Gym is now led by Flint.
+gym_map = map_jsons.get("PewterCity_Gym", {})
+gym_objs = gym_map.get("object_events", [])
+if any(o.get("graphics_id") == "OBJ_EVENT_GFX_BROCK" for o in gym_objs):
+    fail("PewterCity_Gym: Brock is still placed in the Gym")
+if not any(o.get("graphics_id") == "OBJ_EVENT_GFX_HIKER"
+           and o.get("script") == "PewterCity_Gym_EventScript_Flint"
+           and o.get("x") == 6 and o.get("y") == 5 for o in gym_objs):
+    fail("PewterCity_Gym: new leader Flint is not placed at (6,5)")
+if "#define TRAINER_LEADER_FLINT " not in opp_txt:
+    fail("Pewter gym trainer constant missing: TRAINER_LEADER_FLINT")
+if "[TRAINER_LEADER_FLINT]" not in trainers_txt or "sParty_LeaderFlint" not in trainers_txt:
+    fail("trainer table entry missing: TRAINER_LEADER_FLINT")
+if "sParty_LeaderFlint[]" not in tp:
+    fail("trainer party missing: sParty_LeaderFlint")
+gym_sc = read("data/maps/PewterCity_Gym/scripts.inc")
+gym_txt = read("data/maps/PewterCity_Gym/text.inc")
+pewter_txt = read("data/maps/PewterCity/text.inc")
+for snippet in ("PewterCity_Gym_EventScript_Flint::",
+                "trainerbattle_single TRAINER_LEADER_FLINT",
+                "setflag FLAG_DEFEATED_BROCK",
+                "setflag FLAG_BADGE01_GET",
+                "setvar VAR_MAP_SCENE_PEWTER_CITY, 1",
+                "set_gym_trainers 1",
+                "giveitem_msg PewterCity_Gym_Text_ReceivedTM39FromFlint, ITEM_TM39",
+                "setflag FLAG_GOT_TM39_FROM_BROCK"):
+    if snippet not in gym_sc:
+        fail(f"PewterCity_Gym scripts: missing '{snippet}'")
+if "TRAINER_LEADER_BROCK" in gym_sc or "EventScript_Brock" in gym_sc:
+    fail("PewterCity_Gym scripts: still references Brock as the Gym Leader")
+for bad in ("LEADER: BROCK", "from BROCK"):
+    if bad in gym_txt:
+        fail(f"PewterCity_Gym text: still says '{bad}'")
+for need in ("LEADER: FLINT", "from FLINT"):
+    if need not in gym_txt:
+        fail(f"PewterCity_Gym text: missing '{need}'")
+for need in ("LEADER: FLINT", "go take on FLINT", "FLINT's looking"):
+    if need not in pewter_txt:
+        fail(f"PewterCity text: missing '{need}'")
+
+
+def check_text_width(rel):
+    for lineno, line in enumerate(read(rel).splitlines(), 1):
+        m = re.match(r'\s*\.string\s+"(.*)"\s*$', line)
+        if not m:
+            continue
+        s = m.group(1).replace('\\n', '\n').replace('\\l', '\n').replace('\\p', '\n')
+        for part in s.split('\n'):
+            part = re.sub(r'\{[^}]*\}', '', part).replace('\\"', '"')
+            if len(part) > 36:
+                fail(f"{rel}:{lineno}: line is {len(part)} chars (>36): {part!r}")
+
+
+for rel in ("data/maps/PewterCity_Gym/text.inc", "data/maps/PewterCity/text.inc",
+            "data/maps/Route4/text.inc", "data/maps/MtMoon_1F/text.inc"):
+    check_text_width(rel)
+
 # ------------------------------------------------------------ title and naming
 for rel in ("graphics/title_screen/legends/game_title_logo.png",
             "graphics/title_screen/legends/game_title_logo.bin"):
@@ -400,6 +458,7 @@ print(f"learnsets: {len(ls_blocks)} tables")
 print(f"trainer parties: {len(party_blocks)} blocks, {checked_mons} mons")
 print(f"map warps checked: {warp_count}")
 print(f"trainers: {num_trainers} ids, {len(story_npcs)} story NPC encounters")
+print("pewter gym: leader FLINT placed, badge/TM39 flow intact")
 if total_ok:
     print("ALL CHECKS PASSED")
     sys.exit(0)
