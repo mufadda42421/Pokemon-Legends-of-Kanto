@@ -346,12 +346,119 @@ for d, mj in map_jsons.items():
             fail(f"map {d}: warp {w.get('dest_warp_id')} -> {target} has only {len(twarps)} warps")
 print(f"map json: {len(map_jsons)} maps, {conn_count} connections, {warp_links} warps")
 
+# ------------------------------------------------------------ story NPCs
+opp_txt = read("include/constants/opponents.h")
+num_trainers = resolve("NUM_TRAINERS", parse_defines("include/constants/opponents.h"))
+max_trainers = resolve("MAX_TRAINERS_COUNT", parse_defines("include/constants/opponents.h"))
+if num_trainers is None or max_trainers is None or num_trainers > max_trainers:
+    fail("NUM_TRAINERS is missing or larger than MAX_TRAINERS_COUNT")
+trainers_txt = read("src/data/trainers.h")
+story_npcs = [
+    ("ViridianCity", "OBJ_EVENT_GFX_ROCKET_M", "ViridianCity_EventScript_Antonelli",
+     "TRAINER_ROCKET_EXEC_ANTONELLI", "RocketExecAntonelli"),
+    ("ViridianCity", "OBJ_EVENT_GFX_GIOVANNI", "ViridianCity_EventScript_ElderGiovanni",
+     "TRAINER_ELDER_GIOVANNI", "ElderGiovanni"),
+    ("CeruleanCity", "OBJ_EVENT_GFX_RED_NORMAL", "CeruleanCity_EventScript_Red",
+     "TRAINER_RED_KANTO", "RedKanto"),
+]
+for mp, gfx, script, trainer, party in story_npcs:
+    if f"#define {trainer} " not in opp_txt:
+        fail(f"story trainer constant missing: {trainer}")
+    if f"[{trainer}]" not in trainers_txt or f"sParty_{party}" not in trainers_txt:
+        fail(f"trainer table entry missing: {trainer}")
+    if f"sParty_{party}[]" not in tp:
+        fail(f"trainer party missing: sParty_{party}")
+    mj = map_jsons.get(mp)
+    if not mj or not any(o.get("graphics_id") == gfx and o.get("script") == script
+                         for o in mj.get("object_events", [])):
+        fail(f"{mp}: story NPC {script} is not placed in map.json")
+    sc = read(f"data/maps/{mp}/scripts.inc")
+    if f"{script}::" not in sc:
+        fail(f"{mp}: script {script} not defined")
+    if f"trainerbattle_single {trainer}" not in sc:
+        fail(f"{mp}: {script} does not start battle with {trainer}")
+
+# ----------------------------------------------------- Pewter Gym leader
+# Brock moved to the Pallet Town lab, so the Gym is now led by Flint.
+gym_map = map_jsons.get("PewterCity_Gym", {})
+gym_objs = gym_map.get("object_events", [])
+if any(o.get("graphics_id") == "OBJ_EVENT_GFX_BROCK" for o in gym_objs):
+    fail("PewterCity_Gym: Brock is still placed in the Gym")
+if not any(o.get("graphics_id") == "OBJ_EVENT_GFX_HIKER"
+           and o.get("script") == "PewterCity_Gym_EventScript_Flint"
+           and o.get("x") == 6 and o.get("y") == 5 for o in gym_objs):
+    fail("PewterCity_Gym: new leader Flint is not placed at (6,5)")
+if "#define TRAINER_LEADER_FLINT " not in opp_txt:
+    fail("Pewter gym trainer constant missing: TRAINER_LEADER_FLINT")
+if "[TRAINER_LEADER_FLINT]" not in trainers_txt or "sParty_LeaderFlint" not in trainers_txt:
+    fail("trainer table entry missing: TRAINER_LEADER_FLINT")
+if "sParty_LeaderFlint[]" not in tp:
+    fail("trainer party missing: sParty_LeaderFlint")
+gym_sc = read("data/maps/PewterCity_Gym/scripts.inc")
+gym_txt = read("data/maps/PewterCity_Gym/text.inc")
+pewter_txt = read("data/maps/PewterCity/text.inc")
+for snippet in ("PewterCity_Gym_EventScript_Flint::",
+                "trainerbattle_single TRAINER_LEADER_FLINT",
+                "setflag FLAG_DEFEATED_BROCK",
+                "setflag FLAG_BADGE01_GET",
+                "setvar VAR_MAP_SCENE_PEWTER_CITY, 1",
+                "set_gym_trainers 1",
+                "giveitem_msg PewterCity_Gym_Text_ReceivedTM39FromFlint, ITEM_TM39",
+                "setflag FLAG_GOT_TM39_FROM_BROCK"):
+    if snippet not in gym_sc:
+        fail(f"PewterCity_Gym scripts: missing '{snippet}'")
+if "TRAINER_LEADER_BROCK" in gym_sc or "EventScript_Brock" in gym_sc:
+    fail("PewterCity_Gym scripts: still references Brock as the Gym Leader")
+for bad in ("LEADER: BROCK", "from BROCK"):
+    if bad in gym_txt:
+        fail(f"PewterCity_Gym text: still says '{bad}'")
+for need in ("LEADER: FLINT", "from FLINT"):
+    if need not in gym_txt:
+        fail(f"PewterCity_Gym text: missing '{need}'")
+for need in ("LEADER: FLINT", "go take on FLINT", "FLINT's looking"):
+    if need not in pewter_txt:
+        fail(f"PewterCity text: missing '{need}'")
+
+
+def check_text_width(rel):
+    for lineno, line in enumerate(read(rel).splitlines(), 1):
+        m = re.match(r'\s*\.string\s+"(.*)"\s*$', line)
+        if not m:
+            continue
+        s = m.group(1).replace('\\n', '\n').replace('\\l', '\n').replace('\\p', '\n')
+        for part in s.split('\n'):
+            part = re.sub(r'\{[^}]*\}', '', part).replace('\\"', '"')
+            if len(part) > 36:
+                fail(f"{rel}:{lineno}: line is {len(part)} chars (>36): {part!r}")
+
+
+for rel in ("data/maps/PewterCity_Gym/text.inc", "data/maps/PewterCity/text.inc",
+            "data/maps/Route4/text.inc", "data/maps/MtMoon_1F/text.inc"):
+    check_text_width(rel)
+
+# ------------------------------------------------------------ title and naming
+for rel in ("graphics/title_screen/legends/game_title_logo.png",
+            "graphics/title_screen/legends/game_title_logo.bin"):
+    if not os.path.isfile(os.path.join(ROOT, rel)):
+        fail(f"missing title logo asset: {rel}")
+gfx_c = read("src/graphics.c")
+for ext in ("gbapal", "8bpp.lz", "bin.lz"):
+    if f"graphics/title_screen/legends/game_title_logo.{ext}" not in gfx_c:
+        fail(f"graphics.c does not use Legends of Kanto title logo {ext}")
+strings_c = read("src/strings.c")
+if "Pokémon Legends of Kanto\\nStaff" not in strings_c:
+    fail("credits staff title does not say Legends of Kanto")
+if "Pokémon FireRed Version" in strings_c:
+    fail("credits still contain the FireRed title")
+
 # ------------------------------------------------------------------- report
 total_ok = not errors
 print(f"species: {len(species_ids)} names, {num_species} slots")
 print(f"learnsets: {len(ls_blocks)} tables")
 print(f"trainer parties: {len(party_blocks)} blocks, {checked_mons} mons")
 print(f"map warps checked: {warp_count}")
+print(f"trainers: {num_trainers} ids, {len(story_npcs)} story NPC encounters")
+print("pewter gym: leader FLINT placed, badge/TM39 flow intact")
 if total_ok:
     print("ALL CHECKS PASSED")
     sys.exit(0)

@@ -9,6 +9,36 @@ Game code: `BPRE`
 
 ## What is in this release
 
+### Story and characters (Legends of Kanto redevelopment)
+- New opening narration: the game presents itself as a recording left by
+  the late Professor Oak. It introduces the changed Kanto, Red's
+  disappearance, the new Team Rocket and Antonelli.
+- Professor Oak is now framed as dead in the main timeline; his portrait
+  and speech are shown as a recorded message.
+- Professor Brock is now the NPC in the Pallet Town laboratory (the old
+  Oak lab). His starter scene dialogue says he left the Pewter Gym to
+  continue Oak's research after Oak died.
+- Rival, starter and early-game lab dialogue refers to Brock as the
+  current professor and to Oak as the late professor.
+- All new lines fit the 36-character text box width.
+- Red is a story NPC in Cerulean City. He talks about Professor Oak and
+  Brock, then challenges the player with Pikachu, Charizard, Blastoise
+  and Venusaur.
+- Antonelli is a story NPC in Viridian City. He calls himself the new
+  leader of Team Rocket and challenges the player with Zubat, Ekans and
+  Koffing.
+- An elderly Giovanni is a story NPC in Viridian City near his old Gym.
+  He talks about his son Antonelli and Brock, then offers a hard optional
+  battle with Persian, Dugtrio, Nidoqueen, Nidoking and Rhydon.
+- Three new trainers were added at IDs 743-745.
+- The Pewter City Gym is now led by FLINT, a new rock-type Gym Leader
+  (trainer ID 746). He says Brock left the Gym to run his lab in Pallet
+  Town. The Gym still gives the BOULDERBADGE and TM39. The Gym guide,
+  Gym sign, Gym statue, Pewter City NPCs, Route 4 badge talk, Mt. Moon
+  talk, Brock fame checker entries and the museum journal were updated.
+- The Pallet lab starter line "After PROF. BROCK died" was fixed to
+  "After PROF. OAK died".
+
 ### Starters
 - Fire starter: Chimchar -> Monferno (Lv 14) -> Infernape (Lv 36)
 - Water starter: Sobble -> Drizzle (Lv 16) -> Inteleon (Lv 35)
@@ -40,7 +70,12 @@ Game code: `BPRE`
 
 ### Presentation
 - ROM header title is `POKEMON LOK`.
-- All original graphics, music and sound effects are kept.
+- Title screen logo now reads "POKeMON LEGENDS OF KANTO". It replaces the
+  old "FIRERED VERSION" text and uses new tiles and a new tilemap under
+  `graphics/title_screen/legends/`.
+- Credits heading now reads "Pokemon Legends of Kanto Staff" instead of
+  "Pokemon FireRed Version Staff".
+- All other original graphics, music and sound effects are kept.
 
 ## How to build
 
@@ -75,3 +110,9 @@ See `docs/testing_report.md` for the full test report.
   an 8-bit value.
 - No new maps were added. New areas need emulator testing to rule out
   softlocks, so the world phase focused on integrity checks and text.
+- The player still uses the original Red/Leaf overworld and battle
+  sprites. New protagonist sprites are not in this build.
+- Antonelli and the elderly Giovanni use existing overworld sprites.
+- The new title screen logo, Red/Antonelli/Giovanni NPCs and their
+  battles, and the new Pewter Gym Leader FLINT battle were not seen in
+  an emulator.

@@ -159,42 +159,35 @@ gOakSpeech_Text_AskPlayerGender::
     .string "Or are you a girl?$"
 
 gPikachuIntro_Text_Page1::
-    .string "In the world which you are about to\n"
-    .string "enter, you will embark on a grand\n"
-    .string "adventure with you as the hero.\n"
+    .string "KANTO has changed with the years.\n"
+    .string "Old heroes are gone. Shadows rise.\n"
+    .string "A great mystery waits to be solved.\n"
     .string "\n"
-    .string "Speak to people and check things\n"
-    .string "wherever you go, be it towns, roads,\n"
-    .string "or caves. Gather information and\n"
-    .string "hints from every source.$"
+    .string "Walk the roads, talk to people, and\n"
+    .string "uncover the truth hidden in KANTO.$"
 
 gPikachuIntro_Text_Page2::
-    .string "New paths will open to you by helping\n"
-    .string "people in need, overcoming challenges,\n"
-    .string "and solving mysteries.\n"
+    .string "People whisper of RED, the trainer\n"
+    .string "who vanished without a word.\n"
     .string "\n"
-    .string "At times, you will be challenged by\n"
-    .string "others and attacked by wild creatures.\n"
-    .string "Be brave and keep pushing on.$"
+    .string "Some say he still watches KANTO.\n"
+    .string "Others blame TEAM ROCKET for it.$"
 
 gPikachuIntro_Text_Page3::
-    .string "Through your adventure, we hope\n"
-    .string "that you will interact with all sorts\n"
-    .string "of people and achieve personal growth.\n"
-    .string "That is our biggest objective.\n"
+    .string "A new TEAM ROCKET moves in secret,\n"
+    .string "led by a man named ANTONELLI.\n"
     .string "\n"
-    .string "Press the A Button, and let your\n"
-    .string "adventure begin!$"
+    .string "Your story starts where OAK's ended.\n"
+    .string "Press A, and let the legend begin!$"
 
 gOakSpeech_Text_WelcomeToTheWorld::
-    .string "Hello, there!\n"
-    .string "Glad to meet you!\p"
-    .string "Welcome to the world of POKéMON!\p"
-    .string "This land of KANTO is full of\n"
-    .string "stories and ancient legends.\p"
-    .string "My name is OAK.\p"
-    .string "People affectionately refer to me\n"
-    .string "as the POKéMON PROFESSOR.\p$"
+    .string "…This is a recording left behind\n"
+    .string "by PROF. OAK before his death.\p"
+    .string "If you are hearing this, then\n"
+    .string "the legacy of KANTO is yours.\p"
+    .string "My name was OAK.\p"
+    .string "Once, KANTO called me the\n"
+    .string "POKéMON PROFESSOR.\p$"
 
 gOakSpeech_Text_ThisWorld::
     .string "This world…$"
@@ -206,12 +199,13 @@ gOakSpeech_Text_IsInhabitedFarAndWide::
 gOakSpeech_Text_IStudyPokemon::
     .string "For some people, POKéMON are pets.\n"
     .string "Others use them for battling.\p"
-    .string "As for myself…\p"
-    .string "I study POKéMON as a profession.\p$"
+    .string "I studied POKéMON all my life…\p"
+    .string "And I found something that I\n"
+    .string "should never have touched.\p$"
 
 gOakSpeech_Text_TellMeALittleAboutYourself::
-    .string "But first, tell me a little about\n"
-    .string "yourself.\p$"
+    .string "Before the legend begins, tell me\n"
+    .string "a little about yourself.\p$"
 
 gOakSpeech_Text_YourNameWhatIsIt::
     .string "Let's begin with your name.\n"
@@ -239,7 +233,7 @@ gOakSpeech_Text_RememberRivalsName::
 
 gOakSpeech_Text_LetsGo::
     .string "{PLAYER}!\p"
-    .string "Your very own legend in KANTO\n"
-    .string "is about to unfold!\p"
-    .string "A world of dreams and adventures\n"
-    .string "with POKéMON awaits! Let's go!$"
+    .string "The legacy of KANTO now rests\n"
+    .string "with you.\p"
+    .string "A world of dreams and dangers\n"
+    .string "awaits! Let's go!$"

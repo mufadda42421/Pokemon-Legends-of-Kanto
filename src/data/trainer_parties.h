@@ -10884,3 +10884,87 @@ static const struct TrainerMonNoItemDefaultMoves sParty_CueBallPaxton[] = {
         .species = SPECIES_MUK,
     },
 };
+
+static const struct TrainerMonNoItemDefaultMoves sParty_RedKanto[] = {
+    {
+        .iv = 50,
+        .lvl = 20,
+        .species = SPECIES_PIKACHU,
+    },
+    {
+        .iv = 50,
+        .lvl = 22,
+        .species = SPECIES_CHARIZARD,
+    },
+    {
+        .iv = 50,
+        .lvl = 22,
+        .species = SPECIES_BLASTOISE,
+    },
+    {
+        .iv = 50,
+        .lvl = 22,
+        .species = SPECIES_VENUSAUR,
+    },
+};
+
+static const struct TrainerMonNoItemDefaultMoves sParty_RocketExecAntonelli[] = {
+    {
+        .iv = 25,
+        .lvl = 12,
+        .species = SPECIES_ZUBAT,
+    },
+    {
+        .iv = 25,
+        .lvl = 13,
+        .species = SPECIES_EKANS,
+    },
+    {
+        .iv = 25,
+        .lvl = 14,
+        .species = SPECIES_KOFFING,
+    },
+};
+
+static const struct TrainerMonNoItemDefaultMoves sParty_ElderGiovanni[] = {
+    {
+        .iv = 50,
+        .lvl = 38,
+        .species = SPECIES_PERSIAN,
+    },
+    {
+        .iv = 50,
+        .lvl = 39,
+        .species = SPECIES_DUGTRIO,
+    },
+    {
+        .iv = 50,
+        .lvl = 40,
+        .species = SPECIES_NIDOQUEEN,
+    },
+    {
+        .iv = 50,
+        .lvl = 40,
+        .species = SPECIES_NIDOKING,
+    },
+    {
+        .iv = 50,
+        .lvl = 41,
+        .species = SPECIES_RHYDON,
+    },
+};
+
+static const struct TrainerMonNoItemCustomMoves sParty_LeaderFlint[] = {
+    {
+        .iv = 0,
+        .lvl = 12,
+        .species = SPECIES_GEODUDE,
+        .moves = {MOVE_TACKLE, MOVE_DEFENSE_CURL, MOVE_ROCK_THROW, MOVE_ROCK_TOMB},
+    },
+    {
+        .iv = 0,
+        .lvl = 14,
+        .species = SPECIES_ONIX,
+        .moves = {MOVE_TACKLE, MOVE_BIND, MOVE_ROCK_THROW, MOVE_ROCK_TOMB},
+    },
+};

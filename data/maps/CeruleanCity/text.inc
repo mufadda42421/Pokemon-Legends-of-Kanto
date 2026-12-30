@@ -180,3 +180,24 @@ CeruleanCity_Text_GymSign::
     .string "LEADER: MISTY\l"
     .string "The Tomboyish Mermaid!$"
 
+CeruleanCity_Text_RedIntro::
+    .string "RED: Hey, you must be the new\n"
+    .string "TRAINER from PALLET TOWN.\p"
+    .string "I am RED. I walked these\n"
+    .string "roads long before you.\p"
+    .string "Professor OAK believed in me.\n"
+    .string "Now BROCK carries his dream.\p"
+    .string "Let me see how far you\n"
+    .string "have come!$"
+
+CeruleanCity_Text_RedDefeat::
+    .string "RED: ...Not bad!\n"
+    .string "You have real fire.\p"
+    .string "Take this lesson with you:\n"
+    .string "never stop training.$"
+
+CeruleanCity_Text_RedPostBattle::
+    .string "RED: ANTONELLI is dangerous.\n"
+    .string "He uses people like tools.\p"
+    .string "I will keep watch on KANTO.\n"
+    .string "You keep growing, friend.$"
